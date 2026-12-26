@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- 테스트 화면이 검색 사이트에 잡히지 않게 한다. 정식 공개 때 지운다. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b9d16e">
+<!-- 홈 화면에 추가하면 주소창 없이 꽉 찬 화면으로 열린다. 아이콘은 오너가 만들어 주기 전까지 임시 그림이다 (public/icons). -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="poe-world">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<title>poe-world</title>
+<!-- 초대 링크를 메신저에 붙였을 때 뜨는 미리보기 (2026-12-24 오너가 고른 "내 방" 그림). 모든 초대 링크에 같은 그림과 글이 나온다.
+     그림의 주소는 통째로 적어야 메신저가 읽는다. 테스트 링크의 주소가 바뀌면 여기도 같이 바꾼다 (scripts/deploy-test.mjs의 TEST_URL).
+     og:url은 넣지 않는다: 넣으면 미리보기를 눌렀을 때 초대 코드가 빠진 주소로 열릴 수 있다. 서비스 이름이 정해지면 제목에 넣는다. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 집에 놀러 와요">
+<meta property="og:description" content="링크를 누르면 가입 없이 바로 구경할 수 있어요">
+<meta property="og:image" content="https://bluebag-ca.github.io/poe-world-test/share/invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<!-- 한글 글씨체(주아)의 주소는 빌드할 때 여기 head 끝에 들어간다 (vite.config.ts). 화면에 나오는 글자만 받는다. -->
+<!-- 놀이가 준비되기 전에 보이는 화면. 파일을 다 받기 전에도 떠야 해서 모양을 여기에 적는다. -->
+<style>.boot{z-index:10;background:#b9d16e;place-items:center;transition:opacity .45s;display:grid;position:fixed;inset:0}.boot.off{opacity:0;pointer-events:none}.boot-box{font-synthesis:none;color:#7a5638;flex-direction:column;align-items:center;gap:14px;font-family:Nunito,Jua,ui-rounded,Apple SD Gothic Neo,Malgun Gothic,sans-serif;font-size:15px;font-weight:900;display:flex}.boot-dots{gap:9px;display:flex}.boot-dots i{background:#fbf3df;border-radius:50%;width:15px;height:15px;animation:.9s infinite bootHop}.boot-dots i:nth-child(2){animation-delay:.15s}.boot-dots i:nth-child(3){animation-delay:.3s}@keyframes bootHop{0%,60%,to{transform:none}30%{transform:translateY(-12px)}}@media (prefers-reduced-motion:reduce){.boot-dots i{animation:none}}.boot-box span{text-align:center;white-space:pre-line;max-width:270px;line-height:1.5}.boot-btn{font:inherit;color:#7a5638;cursor:pointer;background:#f7c93c;border:0;border-radius:999px;padding:12px 26px;font-size:15px;box-shadow:0 3px #d9a520}.boot-btn:active{transform:translateY(2px);box-shadow:0 1px #d9a520}.boot.failed .boot-dots{display:none}</style>
+  <script type="module" crossorigin src="./assets/index-r-8fnxP9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D3OLa016.css">
+  <link id="font-ko" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap&amp;text=%C2%B7%C3%B7%E2%80%A6%E2%80%B9%E2%80%BA%E2%9C%93%EA%B0%80%EA%B0%81%EA%B0%84%EA%B0%88%EA%B0%90%EA%B0%91%EA%B0%92%EA%B0%94%EA%B0%95%EA%B0%99%EA%B0%9C%EA%B1%B0%EA%B1%B4%EA%B1%B8%EA%B2%83%EA%B2%89%EA%B2%8C%EA%B2%A0%EA%B2%A8%EA%B2%A9%EA%B2%B0%EA%B2%BC%EA%B2%BD%EA%B3%81%EA%B3%84%EA%B3%A0%EA%B3%A4%EA%B3%A8%EA%B3%B1%EA%B3%B3%EA%B3%B5%EA%B3%BC%EA%B4%91%EA%B4%B4%EA%B5%AC%EA%B5%B4%EA%B7%80%EA%B7%B8%EA%B7%B9%EA%B7%BC%EA%B8%80%EA%B8%88%EA%B8%8B%EA%B8%B0%EA%B8%B4%EA%B8%B8%EA%B9%83%EA%B9%8C%EA%B9%9C%EA%B9%A5%EA%BA%BC%EA%BB%98%EA%BB%B4%EA%BD%83%EA%BD%89%EA%BE%B8%EA%BE%BC%EA%BF%80%EA%BF%88%EA%BF%94%EA%BF%A8%EB%80%8C%EB%81%88%EB%81%8A%EB%81%8C%EB%81%94%EB%81%9D%EB%82%8C%EB%82%98%EB%82%9C%EB%82%A0%EB%82%A8%EB%82%AC%EB%82%AD%EB%82%B4%EB%82%B8%EB%82%BC%EB%83%84%EB%83%88%EB%83%A5%EB%84%88%EB%84%89%EB%84%90%EB%84%98%EB%84%A3%EB%84%A4%EB%84%B7%EB%85%80%EB%85%81%EB%85%84%EB%85%90%EB%85%95%EB%85%B8%EB%86%80%EB%86%93%EB%88%84%EB%88%88%EB%88%8C%EB%88%95%EB%89%B4%EB%8A%90%EB%8A%94%EB%8A%98%EB%8A%AC%EB%8B%88%EB%8B%98%EB%8B%9D%EB%8B%A4%EB%8B%A5%EB%8B%A6%EB%8B%A8%EB%8B%AB%EB%8B%AC%EB%8B%AD%EB%8B%B4%EB%8B%B5%EB%8B%B9%EB%8B%BF%EB%8C%80%EB%8D%94%EB%8D%98%EB%8D%9C%EB%8D%A4%EB%8D%A7%EB%8D%B0%EB%8F%84%EB%8F%88%EB%8F%8C%EB%8F%8E%EB%8F%99%EB%8F%BC%EB%90%90%EB%90%98%EB%90%9C%EB%90%A0%EB%90%A8%EB%91%90%EB%91%94%EB%91%98%EB%91%A0%EB%91%A5%EB%92%A4%EB%93%9C%EB%93%A0%EB%93%A4%EB%93%B1%EB%94%94%EB%94%B0%EB%94%B1%EB%95%85%EB%95%8C%EB%95%A0%EB%96%A0%EB%96%A4%EB%96%A8%EB%96%BB%EB%96%BC%EB%97%84%EB%98%90%EB%98%91%EB%9B%B0%EB%9C%A8%EB%9C%AC%EB%9C%AF%EB%9C%B8%EB%9C%BB%EB%9D%BC%EB%9E%80%EB%9E%84%EB%9E%8C%EB%9E%8D%EB%9E%90%EB%9E%91%EB%9E%98%EB%9E%9C%EB%9E%AB%EB%9E%AC%EB%9F%89%EB%9F%AC%EB%9F%BC%EB%A0%80%EB%A0%81%EB%A0%88%EB%A0%8C%EB%A0%A4%EB%A0%A5%EB%A0%B8%EB%A1%9C%EB%A1%9D%EB%A1%AD%EB%A1%B1%EB%A3%8C%EB%A3%A8%EB%A5%98%EB%A5%B4%EB%A5%B8%EB%A5%BC%EB%A6%84%EB%A6%AC%EB%A6%AD%EB%A6%B0%EB%A6%B4%EB%A6%BC%EB%A6%BD%EB%A7%81%EB%A7%88%EB%A7%89%EB%A7%8C%EB%A7%8E%EB%A7%90%EB%A7%9E%EB%A7%A1%EB%A7%A4%EB%A8%B8%EB%A8%BC%EB%A9%88%EB%A9%94%EB%A9%9C%EB%A9%B0%EB%A9%B4%EB%AA%85%EB%AA%A8%EB%AA%A9%EB%AA%AC%EB%AA%B0%EB%AA%BB%EB%AC%B4%EB%AC%B6%EB%AC%B8%EB%AC%BB%EB%AC%BC%EB%AD%90%EB%AF%B8%EB%AF%BC%EB%B0%80%EB%B0%94%EB%B0%95%EB%B0%96%EB%B0%98%EB%B0%9B%EB%B0%9C%EB%B0%9D%EB%B0%A9%EB%B0%AD%EB%B0%B0%EB%B0%B1%EB%B2%84%EB%B2%85%EB%B2%88%EB%B2%8C%EB%B2%97%EB%B2%A0%EB%B2%A4%EB%B2%A8%EB%B2%BC%EB%B2%BD%EB%B3%80%EB%B3%8D%EB%B3%91%EB%B3%B4%EB%B3%B5%EB%B3%B8%EB%B3%BC%EB%B4%84%EB%B4%90%EB%B6%80%EB%B6%84%EB%B6%88%EB%B6%95%EB%B6%99%EB%B8%8C%EB%B8%94%EB%B9%84%EB%B9%88%EB%B9%8C%EB%B9%9B%EB%B9%A0%EB%B9%A8%EB%B9%B5%EB%B9%BC%EB%BB%91%EB%BF%8C%EB%BF%90%EC%81%98%EC%81%9C%EC%82%AC%EC%82%B0%EC%82%B4%EC%82%BC%EC%83%80%EC%83%81%EC%83%88%EC%83%89%EC%83%98%EC%83%9D%EC%84%80%EC%84%9C%EC%84%9D%EC%84%A0%EC%84%A4%EC%84%AF%EC%84%B1%EC%84%B8%EC%84%BC%EC%85%8B%EC%85%8C%EC%85%94%EC%85%98%EC%86%8C%EC%86%8D%EC%86%90%EC%86%9C%EC%88%8F%EC%88%98%EC%88%9C%EC%88%A0%EC%88%A8%EC%88%AB%EC%88%AD%EC%89%AC%EC%89%BD%EC%8A%A4%EC%8A%AC%EC%8A%B5%EC%8B%9C%EC%8B%9D%EC%8B%A0%EC%8B%B6%EC%8B%B8%EC%8C%88%EC%8D%A8%EC%8D%B9%EC%8D%BC%EC%8E%84%EC%93%B0%EC%93%B4%EC%93%B8%EC%94%80%EC%94%A8%EC%94%A9%EC%94%BB%EC%95%84%EC%95%85%EC%95%88%EC%95%89%EC%95%8A%EC%95%8C%EC%95%97%EC%95%98%EC%95%9E%EC%95%A1%EC%95%B0%EC%95%B1%EC%95%BC%EC%95%BD%EC%96%87%EC%96%91%EC%96%B4%EC%96%B8%EC%96%BC%EC%97%85%EC%97%86%EC%97%87%EC%97%88%EC%97%90%EC%97%AC%EC%97%AD%EC%97%B0%EC%97%B4%EC%98%81%EC%98%86%EC%98%88%EC%98%A4%EC%98%A8%EC%98%AC%EC%98%AE%EC%98%B5%EC%98%B7%EC%99%80%EC%99%84%EC%99%94%EC%99%BC%EC%9A%94%EC%9A%95%EC%9A%A9%EC%9A%B0%EC%9A%B4%EC%9A%B8%EC%9B%80%EC%9B%83%EC%9B%8C%EC%9B%90%EC%9B%94%EC%9B%A0%EC%9B%A8%EC%9C%84%EC%9C%97%EC%9C%A0%EC%9C%BC%EC%9D%80%EC%9D%84%EC%9D%8C%EC%9D%98%EC%9D%B4%EC%9D%B8%EC%9D%BC%EC%9D%BD%EC%9E%84%EC%9E%85%EC%9E%87%EC%9E%88%EC%9E%90%EC%9E%91%EC%9E%94%EC%9E%96%EC%9E%98%EC%9E%A0%EC%9E%A5%EC%A0%80%EC%A0%81%EC%A0%84%EC%A0%88%EC%A0%90%EC%A0%91%EC%A0%95%EC%A0%9C%EC%A0%B8%EC%A1%8C%EC%A1%B0%EC%A1%B1%EC%A2%85%EC%A2%8B%EC%A2%8C%EC%A3%BC%EC%A4%84%EC%A4%91%EC%A4%98%EC%A6%88%EC%A6%98%EC%A6%9D%EC%A7%80%EC%A7%81%EC%A7%84%EC%A7%88%EC%A7%90%EC%A7%91%EC%A7%99%EC%A7%9A%EC%A7%9C%EC%A7%9D%EC%A7%A7%EC%A7%B8%EC%AA%BD%EC%AD%89%EC%AF%A4%EC%B0%8D%EC%B0%A8%EC%B0%A9%EC%B0%AC%EC%B0%BC%EC%B0%BD%EC%B0%BE%EC%B1%84%EC%B1%85%EC%B2%98%EC%B2%9C%EC%B2%AB%EC%B2%AD%EC%B2%B4%EC%B3%A4%EC%B4%88%EC%B4%89%EC%B5%9C%EC%B6%94%EC%B6%98%EC%B8%A0%EC%B9%98%EC%B9%9C%EC%B9%A0%EC%B9%A8%EC%B9%B4%EC%B9%B8%EC%BA%90%EC%BB%A4%EC%BB%B7%EC%BC%80%EC%BC%9C%EC%BC%AC%EC%BD%94%EC%BD%98%EC%BF%A0%EC%BF%A8%ED%81%AC%ED%81%B0%ED%81%B4%ED%82%A4%ED%82%A8%ED%83%80%ED%83%81%ED%83%9C%ED%83%9D%ED%83%A0%ED%84%B0%ED%85%8C%ED%86%A0%ED%86%A1%ED%86%B5%ED%8A%9C%ED%8A%B8%ED%8A%BC%ED%8B%80%ED%8B%B0%ED%8B%B1%ED%8B%B4%ED%8C%85%ED%8C%8C%ED%8C%90%ED%8C%94%ED%8C%A9%ED%8C%B8%ED%8D%BC%ED%8E%8C%ED%8E%B4%ED%8E%B8%ED%8F%89%ED%8F%AC%ED%8F%B0%ED%91%9C%ED%92%80%ED%92%88%ED%94%84%ED%94%8C%ED%94%BC%ED%95%80%ED%95%84%ED%95%98%ED%95%9C%ED%95%A0%ED%95%A8%ED%95%B4%ED%95%B8%ED%96%88%ED%96%89%ED%96%A5%ED%97%98%ED%97%A4%ED%98%80%ED%98%84%ED%98%91%ED%98%94%ED%98%B8%ED%98%BC%ED%99%88%ED%99%8D%ED%99%94%ED%99%95%ED%9A%8C%ED%9A%A8%ED%9B%84%ED%9D%A1%ED%9E%88%ED%9E%8C%ED%9E%98%ED%9E%A3">
+</head>
+<body>
+
+<canvas id="world" aria-label="3D 동네. 조이스틱을 밀거나 바닥을 누르면 캐릭터가 걸어가고, 건물을 누르면 안으로 들어갑니다."></canvas>
+
+<div class="boot" id="boot"><div class="boot-box"><div class="boot-dots"><i></i><i></i><i></i></div><span>내 방으로 가는 중…</span></div></div>
+<script>
+  // 놀이가 열리기 전에 오류가 나거나 너무 오래 걸리면, 끝없이 기다리게 하지 않고 다시 불러오라고 알린다.
+  // 놀이 파일을 받지 못했을 때도 떠야 해서 여기에 적는다. 놀이가 열린 뒤의 오류는 src/core/faults.ts가 맡는다.
+  (function () {
+    var boot = document.getElementById('boot');
+    // 친구의 초대장 링크로 열었으면 기다리는 글을 "친구네로 가는 중"으로 적는다 (#v=는 방을 담은 링크, #c=는 초대 코드).
+    if (/^#[vc]=/.test(location.hash)) boot.querySelector('span').textContent = '친구네로 가는 중…';
+    /** late: 오래 걸릴 뿐이면 점 세 개를 그대로 두고 계속 기다린다. */
+    function tell(text, late) {
+      // 놀이가 이미 열렸거나, 벌써 알렸으면 넘어간다.
+      if (!boot.isConnected || boot.classList.contains('off') || boot.querySelector('button')) return;
+      var box = boot.firstElementChild, again = document.createElement('button');
+      box.querySelector('span').textContent = text;
+      again.className = 'boot-btn';
+      again.textContent = '다시 불러오기';
+      again.onclick = function () { location.reload(); };
+      box.appendChild(again);
+      if (!late) boot.classList.add('failed');
+    }
+    var FAILED = '여는 중에 문제가 생겼어요.\n인터넷을 확인하고 다시 불러와 주세요.';
+    addEventListener('error', function (e) {
+      // 놀이 코드의 오류와 놀이 파일을 받지 못한 것만 본다 (글씨체나 그림은 못 받아도 놀이가 열린다).
+      var t = e.target;
+      if (t === window || (t && t.tagName === 'SCRIPT')) tell(FAILED, false);
+    }, true);
+    addEventListener('unhandledrejection', function () { tell(FAILED, false); });
+    setTimeout(function () { tell('여는 데 오래 걸리고 있어요.\n조금만 더 기다리거나 다시 불러와 주세요.', true); }, 20000);
+  })();
+</script>
+
+<!-- 화면 배치 (2026-12-22 오너가 고른 시안 1): 왼쪽 위 코인, 오른쪽 위 미니맵, 왼쪽 아래 조이스틱, 오른쪽 아래 행동 버튼과 메뉴 버튼 하나 -->
+<div class="hud top">
+  <div class="hud-left">
+    <button class="pill" id="coinPill" aria-label="시험용 포인트. 누르면 내역이 보여요"><span class="coin"></span><span id="coinText">0</span><i class="pill-test">시험용</i></button>
+    <!-- 레벨 알약 (2026-12-25): 레벨과, 다음 레벨까지 얼마나 찼는지. 누르면 작은 성장 판이 뜬다 (src/ui/growthCard.ts) -->
+    <button class="pill lv" id="lvPill" aria-label="레벨 보기"><b id="lvText">Lv.1</b><i class="lv-bar"><u id="lvFill"></u></i></button>
+  </div>
+  <!-- 동네 미니맵. 누르면 큰 지도가 열린다. 방 안에서는 숨긴다. (그림은 src/ui/minimap.ts가 그린다) -->
+  <button class="minimap" id="miniBtn" aria-label="동네 지도 열기"><canvas id="miniMap"></canvas><i class="map-me" id="miniMe"></i></button>
+</div>
+<!-- 서버에 닿지 않는 동안 뜨는 딱지 (같이 있는 사람 수와 같은 자리). 누르면 무슨 일인지 알려 주고 바로 다시 이어 본다. -->
+<button class="crowd" id="netChip" hidden>연결이 끊겼어요</button>
+<!-- 같은 동네에 같이 있는 사람 수 (같이 놀기). 누가 같이 있을 때만 뜬다. 누르면 같이 있는 친구 판이 열린다. -->
+<button class="crowd" id="crowd" aria-label="같이 있는 친구 보기" hidden></button>
+
+<!-- 레벨 알약을 누르면 뜨는 작은 성장 판 -->
+<div class="growth" id="growth"></div>
+<div class="hud bottom">
+  <div class="hint" id="hint">조이스틱을 밀거나 바닥을 누르면 걸어가요<small>느낌표가 뜨면 오른쪽 아래 버튼이 켜져요</small></div>
+</div>
+
+<!-- 조이스틱. 손가락은 3D 화면이 받고, 여기서는 모양만 보여 준다 (동작은 src/ui/stick.ts) -->
+<div class="stick ctl" id="stick" aria-hidden="true"><i></i></div>
+
+<!-- 오른쪽 아래: 메뉴 버튼 하나와 행동 버튼. 행동 버튼은 늘 보이고, 누를 수 있는 것 곁에 갔을 때만 켜진다 (2026-12-23 오너) -->
+<div class="pad ctl">
+  <button class="btn" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="menu" data-quiet>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.600" width="16" height="2.800" rx="1.400"/><rect x="4" y="10.600" width="16" height="2.800" rx="1.400"/><rect x="4" y="15.600" width="16" height="2.800" rx="1.400"/></svg>
+  </button>
+  <button class="act" id="actBtn" aria-disabled="true" aria-label="행동 버튼. 누를 수 있는 것 곁에 가면 켜져요" data-quiet><i>!</i><span id="actText"></span></button>
+</div>
+
+<!-- 메뉴 (2026-12-22 오너가 고른 부채 모양): 메뉴 버튼 둘레로 가방, 사진, 집으로, 초대장이 펼쳐진다. 바깥을 누르면 닫힌다. -->
+<div class="menu-shade" id="menuShade"></div>
+<div class="menu ctl" id="menu" aria-hidden="true">
+  <button class="mi" id="bagBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V7a4 4 0 0 1 8 0v1h1.6c.8 0 1.5.6 1.6 1.4l1 9A2.4 2.4 0 0 1 17.8 21H6.2a2.4 2.4 0 0 1-2.4-2.6l1-9C4.9 8.600 5.600 8 6.400 8H8Zm2 0h4V7a2 2 0 0 0-4 0v1Z"/></svg>
+    <span id="bagText">가방</span>
+  </button>
+  <button class="mi" id="camBtn" data-quiet>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 5.500 8.300 7H5.500A2.500 2.500 0 0 0 3 9.500v8A2.500 2.500 0 0 0 5.500 20h13a2.500 2.500 0 0 0 2.500-2.500v-8A2.500 2.500 0 0 0 18.500 7h-2.800l-.9-1.500a1.500 1.500 0 0 0-1.300-.7h-3a1.500 1.500 0 0 0-1.300.7ZM12 17.200a3.900 3.900 0 1 1 0-7.800 3.900 3.900 0 0 1 0 7.800Zm0-2a1.900 1.900 0 1 0 0-3.800 1.900 1.900 0 0 0 0 3.800Z"/></svg>
+    <span>사진</span>
+  </button>
+  <button class="mi" id="homeBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.700a1.500 1.500 0 0 1 2 0l7.500 6.800c.7.6.3 1.800-.7 1.800H19v6.200A1.500 1.500 0 0 1 17.500 20H14.500v-4.500a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1V20H6.500A1.500 1.500 0 0 1 5 18.500v-6.200h-.8c-1 0-1.400-1.200-.7-1.800L11 3.700Z"/></svg>
+    <span>집으로</span>
+  </button>
+  <button class="mi" id="mailBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5h13A3 3 0 0 1 21.500 8v8a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm.3 2.700a1 1 0 0 0-1.200 1.600l6.200 4.500a2 2 0 0 0 2.400 0l6.200-4.500a1 1 0 1 0-1.200-1.600L12 12.200 5.800 7.700Z"/></svg>
+    <span>초대장</span>
+  </button>
+  <!-- 설정: 메뉴가 열려 있는 동안 메뉴 버튼 바로 아래(행동 버튼 자리)에 나온다 -->
+  <button class="mi" id="setBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="2.600" rx="1.300"/><rect x="3" y="15.400" width="18" height="2.600" rx="1.300"/><circle class="knob" cx="15.200" cy="7.300" r="3.300"/><circle class="knob" cx="8.800" cy="16.700" r="3.300"/></svg>
+    <span>설정</span>
+  </button>
+</div>
+
+<!-- 감정 표현: 내 캐릭터를 누르면 머리 위로 뜨는 단추 네 개 (내용은 src/ui/emotes.ts가 채운다) -->
+<div class="emote-shade" id="emoteShade"></div>
+<div class="emotes ctl" id="emotes"></div>
+
+<!-- 장면이 바뀔 때 화면을 잠깐 가리는 막 -->
+<div class="fade" id="fade"></div>
+<!-- 장소 이름표, 주민의 말상자, 짧은 알림 (동작은 src/ui/hud.ts) -->
+<div class="banner" id="banner"><b></b><small></small></div>
+<div class="say" id="say"><span class="who"></span><p></p></div>
+<div class="toast" id="toast"></div>
+<!-- 캐릭터 꾸미기 판 (내용은 src/ui/editor.ts가 채운다) -->
+<div class="editor" id="editor" aria-hidden="true"></div>
+<!-- 방 꾸미기 판 (내용은 src/ui/decorPanel.ts가 채운다) -->
+<div class="editor decor" id="decor" aria-hidden="true"></div>
+<!-- 동네 꾸미기 판 (내용은 src/ui/yardPanel.ts가 채운다) -->
+<div class="editor decor" id="yard" aria-hidden="true"></div>
+<!-- 가구를 사기 전에 내 방에 놓아 보는 판과, 친구 방의 가구를 눌렀을 때 뜨는 작은 카드 (내용은 src/ui/trialBar.ts가 채운다) -->
+<div class="editor trial" id="trial" aria-hidden="true"></div>
+<div class="peek ctl" id="peek"></div>
+<!-- 방 바깥 배경을 처음 고르는 판 (내용은 src/ui/backPicker.ts가 채운다) -->
+<div class="editor picker" id="picker" aria-hidden="true"></div>
+<!-- 매장·가방 판과, 판 바깥을 누르면 닫히게 하는 가림막 (내용은 src/ui/storePanel.ts가 채운다) -->
+<div class="backdrop" id="backdrop"></div>
+<div class="editor store" id="store" aria-hidden="true"></div>
+<!-- 초대장·이웃 삼기 판 (내용은 src/ui/socialPanel.ts가 채운다) -->
+<div class="editor social" id="social" aria-hidden="true"></div>
+<!-- 화장대 판: 내 제품의 기록 (내용은 src/ui/vanityPanel.ts가 채운다) -->
+<div class="editor vanity" id="vanity" aria-hidden="true"></div>
+<!-- 좌판의 진열대 판: 좌판을 빌린 브랜드가 내놓은 제품 (내용은 src/ui/showcasePanel.ts가 채운다) -->
+<div class="editor showcase" id="showcase" aria-hidden="true"></div>
+<!-- 설정 판 (내용은 src/ui/settingsPanel.ts가 채운다) -->
+<div class="editor settings" id="settings" aria-hidden="true"></div>
+<!-- 물건을 얻었을 때의 축하, 기념사진 (src/ui/reward.ts, src/ui/photo.ts) -->
+<div class="reward" id="reward"></div>
+<div class="flash" id="flash"></div>
+<div class="photo" id="photo"></div>
+<!-- 큰 동네 지도 (내용은 src/ui/minimap.ts가 채운다) -->
+<div class="map" id="map"></div>
+<!-- 놀이 중에 오류가 거듭 났을 때 다시 불러오라고 알리는 판 (내용은 src/core/faults.ts가 채운다) -->
+<div class="oops" id="oops" role="alertdialog" aria-label="문제가 생겼어요"></div>
+<div class="fail" id="fail">이 기기에서는 3D 화면을 열 수 없어요.<br>다른 브라우저나 기기에서 열어 보세요.</div>
+
+</body>
+</html>
